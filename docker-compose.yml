@@ -1,0 +1,79 @@
+x-app-environment: &app-environment
+  ASPNETCORE_URLS: http://+:8080
+  ConnectionStrings__AppDb: "Host=db;Port=5432;Database=app;Username=postgres;Password=${POSTGRES_PASSWORD:-notes-local-demo}"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-notes-local-demo}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks: [app]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d app"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  accounts:
+    build:
+      context: .
+      dockerfile: src/Accounts/Dockerfile
+    environment:
+      <<: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [edge, app]
+
+  tags:
+    build:
+      context: .
+      dockerfile: src/Tags/Dockerfile
+    environment:
+      <<: *app-environment
+      AccountsUrl: http://accounts:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      accounts:
+        condition: service_started
+    networks: [edge, app]
+
+  notes:
+    build:
+      context: .
+      dockerfile: src/Notes/Dockerfile
+    environment:
+      <<: *app-environment
+      AccountsUrl: http://accounts:8080
+      TagsUrl: http://tags:8080
+    depends_on:
+      db:
+        condition: service_healthy
+      accounts:
+        condition: service_started
+      tags:
+        condition: service_started
+    networks: [edge, app]
+
+  gateway:
+    build: ./gateway
+    depends_on:
+      - accounts
+      - tags
+      - notes
+    ports:
+      - "127.0.0.1:${GATEWAY_PORT:-8080}:8080"
+    networks: [edge]
+
+networks:
+  edge:
+  app:
+    internal: true
+
+volumes:
+  db_data:

@@ -1,0 +1,23 @@
+docker compose up --build -d
+[+] up 28/28
+ ✔ Image postgres:16                  Pulled                                                                      256.0s
+ ✔ Image notes-service-accounts       Built                                                                       334.5s
+ ✔ Image notes-service-tags           Built                                                                       334.4s
+ ✔ Image notes-service-notes          Built                                                                       334.4s
+ ✔ Image notes-service-gateway        Built                                                                       334.4s
+ ✔ Network notes-service_app          Created                                                                       0.0s
+ ✔ Network notes-service_edge         Created                                                                       0.1s
+ ✔ Volume notes-service_db_data       Created                                                                       0.0s
+ ✔ Container notes-service-db-1       Healthy                                                                       3.3s
+ ✔ Container notes-service-accounts-1 Started                                                                       3.4s
+ ✔ Container notes-service-tags-1     Started                                                                       3.6s
+ ✔ Container notes-service-notes-1    Started                                                                       3.8s
+ ✔ Container notes-service-gateway-1  Started                                                                       4.3s
+
+docker compose ps
+NAME                       IMAGE                    COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+notes-service-accounts-1   notes-service-accounts   "dotnet Accounts.dll"    accounts   3 minutes ago   Up 3 minutes             8080/tcp
+notes-service-db-1         postgres:16              "docker-entrypoint.s…"   db         3 minutes ago   Up 3 minutes (healthy)   5432/tcp
+notes-service-gateway-1    notes-service-gateway    "/docker-entrypoint.…"   gateway    3 minutes ago   Up 3 minutes             127.0.0.1:8080->8080/tcp
+notes-service-notes-1      notes-service-notes      "dotnet Notes.dll"       notes      3 minutes ago   Up 3 minutes             8080/tcp
+notes-service-tags-1       notes-service-tags       "dotnet Tags.dll"        tags       3 minutes ago   Up 3 minutes             8080/tcp

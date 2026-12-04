@@ -1,0 +1,29 @@
+NAME                       IMAGE                    COMMAND                  SERVICE    CREATED              STATUS                        PORTS
+notes-service-accounts-1   notes-service-accounts   "dotnet Accounts.dll"    accounts   6 minutes ago        Up 6 minutes                  8080/tcp
+notes-service-db-1         postgres:16              "docker-entrypoint.s…"   db         About a minute ago   Up About a minute (healthy)   5432/tcp
+notes-service-gateway-1    notes-service-gateway    "/docker-entrypoint.…"   gateway    6 minutes ago        Up 6 minutes                  127.0.0.1:8080->8080/tcp
+notes-service-notes-1      notes-service-notes      "dotnet Notes.dll"       notes      6 minutes ago        Up 6 minutes                  8080/tcp
+notes-service-tags-1       notes-service-tags       "dotnet Tags.dll"        tags       6 minutes ago        Up 6 minutes                  8080/tcp
+POST /api/v1/accounts/register -> HTTP 201
+{"userId":"6ffdc948-9de0-4549-b318-448616bdb822","email":"notes-50ba7a25@example.test"}
+POST /api/v1/accounts/login -> HTTP 200
+POST /api/v1/tags -> HTTP 201
+{"id":"f9384a41-a746-4ae9-8845-c047fbb77444","name":"Study"}
+POST /api/v1/notes -> HTTP 201
+{"id":"8a1d9abf-4d01-428f-9866-3e689d26b264","title":"Docker checklist","body":"Verify the volume.","tagIds":["f9384a41-a746-4ae9-8845-c047fbb77444"],"updatedAt":"2026-12-04T10:51:16.952494Z"}
+GET /api/v1/notes/8a1d9abf-4d01-428f-9866-3e689d26b264 -> HTTP 200
+{"id":"8a1d9abf-4d01-428f-9866-3e689d26b264","title":"Docker checklist","body":"Verify the volume.","tagIds":["f9384a41-a746-4ae9-8845-c047fbb77444"],"updatedAt":"2026-12-04T10:51:16.952494Z"}
+GET /api/v1/notes?q=volume&tagId=f9384a41-a746-4ae9-8845-c047fbb77444 -> HTTP 200
+[{"id":"8a1d9abf-4d01-428f-9866-3e689d26b264","title":"Docker checklist","body":"Verify the volume.","tagIds":["f9384a41-a746-4ae9-8845-c047fbb77444"],"updatedAt":"2026-12-04T10:51:16.952494Z"}]
+PASS: registration, login, tag assignment, note retrieval and search.
+
+Database container recreated: 8069d41853341b291949da10c88943a74f8d1082c946414455128521a9e37d9a -> 7d95666df287f8cbb909ef8d8dcc63626bb9a708a91a0ca96305d32f51b2343c
+NAME                       IMAGE                    COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+notes-service-accounts-1   notes-service-accounts   "dotnet Accounts.dll"    accounts   6 minutes ago   Up 6 minutes             8080/tcp
+notes-service-db-1         postgres:16              "docker-entrypoint.s…"   db         4 seconds ago   Up 3 seconds (healthy)   5432/tcp
+notes-service-gateway-1    notes-service-gateway    "/docker-entrypoint.…"   gateway    6 minutes ago   Up 6 minutes             127.0.0.1:8080->8080/tcp
+notes-service-notes-1      notes-service-notes      "dotnet Notes.dll"       notes      6 minutes ago   Up 6 minutes             8080/tcp
+notes-service-tags-1       notes-service-tags       "dotnet Tags.dll"        tags       6 minutes ago   Up 6 minutes             8080/tcp
+GET /api/v1/notes/8a1d9abf-4d01-428f-9866-3e689d26b264 -> HTTP 200
+{"id":"8a1d9abf-4d01-428f-9866-3e689d26b264","title":"Docker checklist","body":"Verify the volume.","tagIds":["f9384a41-a746-4ae9-8845-c047fbb77444"],"updatedAt":"2026-12-04T10:51:16.952494Z"}
+PASS: note, tag assignment and session survived database container recreation.

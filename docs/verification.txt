@@ -1,0 +1,64 @@
+Local integration check: Windows processes, ASP.NET Core .NET 8, Nginx 1.28.3, PostgreSQL 16.16.
+Requests below used curl through Nginx. PostgreSQL listened on loopback. Docker was unavailable.
+
+GET /api/v1/accounts/health -> HTTP 200
+{"status": "ok"}
+GET /api/v1/notes/health -> HTTP 200
+{"status": "ok"}
+GET /api/v1/tags/health -> HTTP 200
+{"status": "ok"}
+GET /internal/session -> HTTP 404
+GET /api/v1/notes -> HTTP 401
+POST /api/v1/accounts/register -> HTTP 201
+{"userId": "265805d9-8a1a-487c-b78c-3653ed4df9c1", "email": "notes-0675274e@example.test"}
+POST /api/v1/accounts/register -> HTTP 201
+{"userId": "be333ce7-d7d1-47f2-9541-da2b1dfe4f6c", "email": "other-0675274e@example.test"}
+POST /api/v1/accounts/register -> HTTP 409
+{"error": "An account with this email already exists."}
+POST /api/v1/accounts/login -> HTTP 401
+POST /api/v1/accounts/login -> HTTP 200
+POST /api/v1/accounts/login -> HTTP 200
+(Bearer tokens omitted from the output.)
+POST /api/v1/tags -> HTTP 201
+{"id": "822b06f2-337a-49dc-b763-f2975b467547", "name": "Учёба"}
+GET /api/v1/tags -> HTTP 200
+[{"id": "822b06f2-337a-49dc-b763-f2975b467547", "name": "Учёба"}]
+GET /api/v1/tags -> HTTP 200
+POST /api/v1/notes -> HTTP 400
+{"error": "Select tags from your own tag list."}
+POST /api/v1/notes -> HTTP 201
+{"id": "b138870c-fc63-4d75-9161-38dac6665ced", "title": "План защиты", "body": "Проверить запуск и данные.", "tagIds": ["822b06f2-337a-49dc-b763-f2975b467547"], "updatedAt": "2026-12-04T09:07:04.842748Z"}
+GET /api/v1/notes/b138870c-fc63-4d75-9161-38dac6665ced -> HTTP 404
+GET /api/v1/notes/b138870c-fc63-4d75-9161-38dac6665ced -> HTTP 200
+{"id": "b138870c-fc63-4d75-9161-38dac6665ced", "title": "План защиты", "body": "Проверить запуск и данные.", "tagIds": ["822b06f2-337a-49dc-b763-f2975b467547"], "updatedAt": "2026-12-04T09:07:04.842748Z"}
+GET /api/v1/notes?q=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B&tagId=822b06f2-337a-49dc-b763-f2975b467547 -> HTTP 200
+[{"id": "b138870c-fc63-4d75-9161-38dac6665ced", "title": "План защиты", "body": "Проверить запуск и данные.", "tagIds": ["822b06f2-337a-49dc-b763-f2975b467547"], "updatedAt": "2026-12-04T09:07:04.842748Z"}]
+PUT /api/v1/notes/b138870c-fc63-4d75-9161-38dac6665ced -> HTTP 200
+{"id": "b138870c-fc63-4d75-9161-38dac6665ced", "title": "План защиты", "body": "Проверить запуск и данные после перезапуска.", "tagIds": ["822b06f2-337a-49dc-b763-f2975b467547"], "updatedAt": "2026-12-04T09:07:05.201439Z"}
+PostgreSQL restarted with the same data directory (server PID 16628 -> 19808).
+GET /api/v1/notes/b138870c-fc63-4d75-9161-38dac6665ced -> HTTP 200
+{"id": "b138870c-fc63-4d75-9161-38dac6665ced", "title": "План защиты", "body": "Проверить запуск и данные после перезапуска.", "tagIds": ["822b06f2-337a-49dc-b763-f2975b467547"], "updatedAt": "2026-12-04T09:07:05.201439Z"}
+GET /api/v1/notes?q=%D0%B7%D0%B0%D1%89%D0%B8%D1%82%D1%8B&tagId=822b06f2-337a-49dc-b763-f2975b467547 -> HTTP 200
+[{"id": "b138870c-fc63-4d75-9161-38dac6665ced", "title": "План защиты", "body": "Проверить запуск и данные после перезапуска.", "tagIds": ["822b06f2-337a-49dc-b763-f2975b467547"], "updatedAt": "2026-12-04T09:07:05.201439Z"}]
+DELETE /api/v1/notes/b138870c-fc63-4d75-9161-38dac6665ced -> HTTP 204
+GET /api/v1/notes/b138870c-fc63-4d75-9161-38dac6665ced -> HTTP 404
+PASS: account isolation, tag assignment, CRUD, Cyrillic search, and persistence after PostgreSQL restart.
+
+Packaged verification script in API-only mode:
+POST /api/v1/accounts/register -> HTTP 201
+{"userId":"e0ec9efe-6552-499e-9d9f-69e432150a6b","email":"notes-a81de2ca@example.test"}
+POST /api/v1/accounts/login -> HTTP 200
+POST /api/v1/tags -> HTTP 201
+{"id":"48e9d2fd-5a7c-425f-a22c-7cbd579cdde4","name":"Study"}
+POST /api/v1/notes -> HTTP 201
+{"id":"d9918be6-9115-49f3-9730-37177d673ae0","title":"Docker checklist","body":"Verify the volume.","tagIds":["48e9d2fd-5a7c-425f-a22c-7cbd579cdde4"],"updatedAt":"2026-12-04T09:07:11.912627Z"}
+GET /api/v1/notes/d9918be6-9115-49f3-9730-37177d673ae0 -> HTTP 200
+{"id":"d9918be6-9115-49f3-9730-37177d673ae0","title":"Docker checklist","body":"Verify the volume.","tagIds":["48e9d2fd-5a7c-425f-a22c-7cbd579cdde4"],"updatedAt":"2026-12-04T09:07:11.912627Z"}
+GET /api/v1/notes?q=volume&tagId=48e9d2fd-5a7c-425f-a22c-7cbd579cdde4 -> HTTP 200
+[{"id":"d9918be6-9115-49f3-9730-37177d673ae0","title":"Docker checklist","body":"Verify the volume.","tagIds":["48e9d2fd-5a7c-425f-a22c-7cbd579cdde4"],"updatedAt":"2026-12-04T09:07:11.912627Z"}]
+PASS: registration, login, tag assignment, note retrieval and search.
+
+Compose configuration check (Docker Compose v2.40.3):
+docker compose config --quiet -> exit 0
+Services: db, accounts, tags, notes, gateway. Declared volume: db_data.
+Container startup and Docker volume persistence still require a running Docker Engine.

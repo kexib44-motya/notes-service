@@ -1,0 +1,233 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="c4-1" name="1. Context">
+    <mxGraphModel grid="1" page="1" pageScale="1" pageWidth="1150" pageHeight="560" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 · Context" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=29;fontColor=#142638;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="33" y="15" width="1050" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Участник и граница системы" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=16;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="33" y="57" width="1050" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="person" value="&lt;b style=&quot;font-size:19px&quot;&gt;Пользователь&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Владелец личных заметок&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f3f7fb;strokeColor=#536b82;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="136" y="217" width="240" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="system" value="&lt;b style=&quot;font-size:19px&quot;&gt;Сервис заметок&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Вход, управление заметками,&lt;br&gt;теги и поиск по тексту&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="670" y="200" width="340" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="person" target="system">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label-1" value="Работает с заметками" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="441.0" y="227" width="164" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-2" value="Внешний интерфейс системы — HTTP API." style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="423.5" y="425" width="303" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="c4-2" name="2. Container">
+    <mxGraphModel grid="1" page="1" pageScale="1" pageWidth="1150" pageHeight="560" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 · Container" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=29;fontColor=#142638;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="33" y="15" width="1050" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Шлюз, три приложения ASP.NET Core и одна база PostgreSQL" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=16;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="33" y="57" width="1050" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="" style="rounded=1;arcSize=4;dashed=1;strokeColor=#9fb2c1;fillColor=none;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="211" y="94" width="913" height="406" as="geometry" />
+        </mxCell>
+        <mxCell id="client" value="&lt;b style=&quot;font-size:19px&quot;&gt;Клиент&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;curl · Postman&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f3f7fb;strokeColor=#536b82;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="32" y="258" width="140" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b style=&quot;font-size:19px&quot;&gt;Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Nginx · HTTP&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f3f7fb;strokeColor=#536b82;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="242" y="258" width="144" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="accounts" value="&lt;b style=&quot;font-size:19px&quot;&gt;Accounts&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Аккаунты и сессии&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="560" y="105" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="notes" value="&lt;b style=&quot;font-size:19px&quot;&gt;Notes&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Заметки и поиск&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="560" y="258" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="tags" value="&lt;b style=&quot;font-size:19px&quot;&gt;Tags&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Теги владельца&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="560" y="412" width="190" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="&lt;b style=&quot;font-size:19px&quot;&gt;PostgreSQL 16&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;База app · том db_data&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#eaf1fb;strokeColor=#285a98;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="930" y="258" width="174" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="client" target="gateway">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=0.4931;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gateway" target="accounts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="313" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gateway" target="notes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=0.4931;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gateway" target="tags">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="313" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#285a98;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="accounts" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1017" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-6" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#285a98;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="notes" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#285a98;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="tags" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1017" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-8" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=1;jumpStyle=gap;exitX=0.4789;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4789;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="notes" target="accounts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-9" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=1;jumpStyle=gap;exitX=0.4789;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4789;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="notes" target="tags">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-10" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=1;jumpStyle=gap;exitX=0.0000;exitY=0.2237;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.7763;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="tags" target="accounts">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="429" />
+              <mxPoint x="510" y="164" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="label-1" value="HTTP" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="179.5" y="261" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-2" value="HTTP" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="412.5" y="118" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-3" value="HTTP" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="415.5" y="267" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-4" value="HTTP" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="412.5" y="462" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-5" value="сессия" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="679.5" y="207" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-6" value="список тегов" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="658.0" y="360" width="98" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-7" value="сессия" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="428.5" y="388" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-8" value="SQL" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="827.5" y="118" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-9" value="SQL" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="808.5" y="267" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-10" value="SQL" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="827.5" y="421" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-11" value="Gateway и API общаются через сеть edge. PostgreSQL подключён к внутренней сети app." style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="234.5" y="519" width="681" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="c4-3" name="3. Component">
+    <mxGraphModel grid="1" page="1" pageScale="1" pageWidth="1150" pageHeight="560" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C4 · Component" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=29;fontColor=#142638;fontStyle=1;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="33" y="15" width="1050" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Внутреннее устройство контейнера Notes" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=left;fontSize=16;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="33" y="57" width="1050" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary" value="" style="rounded=1;arcSize=4;dashed=1;strokeColor=#9fb2c1;fillColor=none;connectable=0;" vertex="1" parent="1">
+          <mxGeometry x="182" y="94" width="564" height="406" as="geometry" />
+        </mxCell>
+        <mxCell id="gateway" value="&lt;b style=&quot;font-size:19px&quot;&gt;Gateway&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Nginx&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f3f7fb;strokeColor=#536b82;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="31" y="258" width="125" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="&lt;b style=&quot;font-size:19px&quot;&gt;Маршруты Notes&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;CRUD и поиск по API&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="205" y="258" width="207" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="auth" value="&lt;b style=&quot;font-size:19px&quot;&gt;Клиент Accounts&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Проверяет bearer-токен&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="490" y="124" width="235" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="tagcheck" value="&lt;b style=&quot;font-size:19px&quot;&gt;Проверка тегов&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Сверяет ID с тегами владельца&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="490" y="258" width="235" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" value="&lt;b style=&quot;font-size:19px&quot;&gt;Доступ к данным&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;SQL-запросы через Npgsql&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#e9f6f3;strokeColor=#087567;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="490" y="392" width="235" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="accounts" value="&lt;b style=&quot;font-size:19px&quot;&gt;Accounts&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Сессии&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f3f7fb;strokeColor=#536b82;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="900" y="124" width="213" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="tags" value="&lt;b style=&quot;font-size:19px&quot;&gt;Tags&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Теги владельца&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#f3f7fb;strokeColor=#536b82;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="900" y="258" width="213" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="database" value="&lt;b style=&quot;font-size:19px&quot;&gt;PostgreSQL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:14px&quot;&gt;Схема notes&lt;/span&gt;" style="rounded=1;arcSize=16;whiteSpace=wrap;html=1;fillColor=#eaf1fb;strokeColor=#285a98;strokeWidth=2;fontColor=#142638;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="900" y="392" width="213" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="gateway" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-2" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=0;jumpStyle=gap;exitX=0.5024;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="309" y="162" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-3" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="tagcheck">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-4" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#087567;dashed=0;jumpStyle=gap;exitX=0.5024;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="api" target="sql">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="309" y="430" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-5" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="auth" target="accounts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-6" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#536b82;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="tagcheck" target="tags">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-7" style="html=1;rounded=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#285a98;dashed=0;jumpStyle=gap;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="sql" target="database">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="label-1" value="GET /internal/session" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="725.0" y="131" width="172" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-2" value="GET /api/v1/tags" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="745.5" y="265" width="131" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-3" value="SQL" style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="783.5" y="399" width="55" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="label-4" value="ID владельца из Accounts используется во всех запросах к таблице заметок." style="text;html=1;strokeColor=none;fillColor=none;whiteSpace=wrap;verticalAlign=middle;align=center;fontSize=13;fontColor=#465e70;fontStyle=0;fontFamily=Segoe UI;" vertex="1" parent="1">
+          <mxGeometry x="275.5" y="519" width="599" height="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
